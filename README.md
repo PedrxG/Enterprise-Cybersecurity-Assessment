@@ -326,7 +326,7 @@ The techniques and findings presented here should not be applied to systems or n
 
 The original academic assessment report documents the methodology, network reconnaissance, vulnerability analysis, controlled exploitation attempts, security findings, mitigation strategies and critical evaluation of the SWANSEA.ACCA enterprise lab environment.
 
-📄 [View the Advanced Cyber Security Assessment Report](assessment/Advanced-Cyber-Security-Assessment.pdf)
+📄 [View the Advanced Cyber Security Assessment Report](assessment/Advanced Cyber Security - Pedro Gaetjens Molongua (ACCB6000_LON).pdf)
 
 ---
 
