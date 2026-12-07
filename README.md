@@ -4,7 +4,7 @@ A controlled vulnerability assessment and penetration testing engagement evaluat
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 This repository documents an end-to-end cybersecurity assessment conducted against a simulated enterprise network representing the **SOAC Inc.** environment and the `SWANSEA.ACCA` Active Directory domain.
 
@@ -12,19 +12,19 @@ The environment consisted of two remote site subnets connected through a **site-
 
 ### Key Technical Areas
 
-* 🔎 Vulnerability Assessment & Network Reconnaissance
-* 🛡️ Network Security & Infrastructure Hardening
-* 🏢 Active Directory & Windows Security
-* 🐧 Linux Server Security
-* 🔀 Network Routing, Segmentation & Pivoting
-* 🔐 Cryptographic Protocol & TLS Analysis
-* 🧪 Controlled Penetration Testing
-* 📊 Risk Assessment & CVSS
-* 📋 NIST Cybersecurity Framework Mapping
+* Vulnerability Assessment & Network Reconnaissance
+* Network Security & Infrastructure Hardening
+* Active Directory & Windows Security
+* Linux Server Security
+* Network Routing, Segmentation & Pivoting
+* Cryptographic Protocol & TLS Analysis
+* Controlled Penetration Testing
+* Risk Assessment & CVSS
+* NIST Cybersecurity Framework Mapping
 
 ---
 
-## 🌐 Network Architecture
+## Network Architecture
 
 The assessment environment simulated a two-site enterprise network connected through a site-to-site IPsec VPN. The architecture included an Active Directory environment in Swansea, a Linux-based server/gateway in London, domain-member clients, and a Kali Linux assessment environment.
 
@@ -32,7 +32,7 @@ The assessment environment simulated a two-site enterprise network connected thr
 
 **Figure 1 — Simulated two-site enterprise network architecture.**
 
-## 🛠️ Tools & Technologies
+## Tools & Technologies
 
 | Category                    | Tools / Technologies                                                          |
 | --------------------------- | ----------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ The assessment environment simulated a two-site enterprise network connected thr
 
 ---
 
-## 🔄 Assessment Methodology
+## Assessment Methodology
 
 The assessment followed a structured security testing methodology based on **NIST SP 800-115**.
 
@@ -104,7 +104,7 @@ Developed layered security recommendations and mapped them to relevant areas of 
 
 ---
 
-## 🔎 Reconnaissance & Enumeration
+## Reconnaissance & Enumeration
 
 Initial reconnaissance identified four primary systems across the two simulated sites:
 
@@ -127,7 +127,7 @@ The assessment also evaluated network reachability between the two simulated sit
 
 ---
 
-## 📊 Vulnerability Assessment
+## Vulnerability Assessment
 
 Nessus Essentials was used to perform an **uncredentialed vulnerability assessment** of the environment.
 
@@ -148,7 +148,7 @@ The assessment identified vulnerabilities and security weaknesses across differe
 
 ---
 
-## 🧪 Exploitation Validation
+## Exploitation Validation
 
 A key objective of the assessment was to determine whether identified weaknesses could be practically associated with compromise or lateral movement.
 
@@ -170,7 +170,7 @@ They provided evidence that certain baseline security controls, such as patching
 
 ---
 
-## 🔀 Attack Path Analysis
+## Attack Path Analysis
 
 The assessment identified two important security conditions that could contribute to lateral movement in a realistic attack scenario.
 
@@ -226,7 +226,7 @@ This distinction is important: the repository documents a **validated security c
 
 ---
 
-## 🛡️ Security Recommendations
+## Security Recommendations
 
 The identified findings were mapped to security improvements aligned with the **Protect (PR)** function of the NIST CSF 2.0.
 
@@ -275,7 +275,7 @@ A more secure design would introduce explicit filtering and segmentation between
 
 ---
 
-## ⚠️ Assessment Limitations
+## Assessment Limitations
 
 Several limitations affected the scope and interpretation of the assessment.
 
@@ -297,7 +297,7 @@ The findings should be interpreted as evidence from a controlled academic securi
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 The repository is organised to separate assessment evidence, analysis and security recommendations.
 
@@ -331,7 +331,7 @@ Enterprise-Cybersecurity-Assessment/
 
 ---
 
-## 🎯 Project Outcomes
+## Project Outcomes
 
 This project provided practical experience in:
 
@@ -352,7 +352,7 @@ The assessment demonstrated that an enterprise environment can resist common exp
 
 ---
 
-## 📚 Frameworks & Standards
+## Frameworks & Standards
 
 This assessment used or referenced:
 
@@ -364,7 +364,7 @@ This assessment used or referenced:
 
 ---
 
-## 📄 Documentation
+## Documentation
 
 Additional project documentation can be stored in the `documentation/` directory.
 
@@ -372,7 +372,7 @@ The supporting documentation provides deeper information regarding the assessmen
 
 ---
 
-## ⚖️ Disclaimer
+## Disclaimer
 
 All security testing documented in this repository was conducted within a **fully isolated and authorised laboratory environment** for educational and professional portfolio purposes.
 
@@ -380,7 +380,7 @@ The techniques and findings presented here should not be applied to systems or n
 
 ---
 
-## 👤 Author
+## Author
 
 **Pedro Gaetjens Molongua**
 
