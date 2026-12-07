@@ -338,7 +338,7 @@ BSc Applied Computing Student
 Networking & Cybersecurity Enthusiast
 
 **GitHub:** [@PedrxG](https://github.com/PedrxG)
-**LinkedIn:** [Pedro Gaetjens Molongua](www.linkedin.com/in/pedro-g-a81978214)
+**LinkedIn:** [Pedro Gaetjens Molongua](https://www.linkedin.com/in/pedro-g-a81978214)
 
 **Focus Areas:**  
 Networking · Cybersecurity · IT Support · Cloud Infrastructure · Network Security
