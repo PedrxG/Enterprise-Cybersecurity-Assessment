@@ -45,40 +45,11 @@ The assessment environment simulated a two-site enterprise network connected thr
 
 ---
 
-## Assessment Methodology
+### Assessment Methodology Workflow
 
-The assessment followed a structured security testing methodology based on **NIST SP 800-115**.
+The assessment followed a structured methodology based on NIST SP 800-115.
 
-```text
-┌─────────────────┐
-│ 1. Planning &   │
-│    Engagement   │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ 2. Discovery &  │
-│    Enumeration  │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ 3. Vulnerability│
-│    Analysis     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ 4. Exploitation │
-│    Validation   │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ 5. Reporting &  │
-│    Mitigation   │
-└─────────────────┘
-```
+![NIST SP 800-115 Assessment Methodology Workflow](enterprise-cybersecurity-assets/enterprise-cybersecurity-assets/documentation/assessment-methodology-workflow.webp)
 
 ### Assessment Phases
 
@@ -141,7 +112,7 @@ The assessment identified vulnerabilities and security weaknesses across differe
 | Legacy SSL/TLS Protocol Support   | **High**   | Nessus / Nmap                   | Increased exposure to downgrade and interception risks                                     |
 | IPv4 Forwarding Enabled           | **Medium** | System configuration inspection | Could facilitate network pivoting between subnets                                          |
 | Password-based SSH Authentication | **Medium** | Service/security assessment     | Increases exposure of administrative access to credential-based attacks                    |
-| SMB Signing Not Required          | **Low***   | SMB security-mode assessment    | Creates a security precondition relevant to SMB relay attacks                              |
+| SMB Signing Not Required          | **Low**   | SMB security-mode assessment    | Creates a security precondition relevant to SMB relay attacks                              |
 | Service Version Disclosure        | **Low**    | Nmap / banner analysis          | Provides additional information for reconnaissance                                         |
 
 > **Important Context:** The severity of an individual configuration finding does not always represent its complete attack-chain impact. For example, SMB signing not being required becomes more significant when combined with an applicable authentication coercion and relay scenario.
@@ -170,9 +141,11 @@ They provided evidence that certain baseline security controls, such as patching
 
 ---
 
-## Attack Path Analysis
+### Attack Path Analysis
 
-The assessment identified two important security conditions that could contribute to lateral movement in a realistic attack scenario.
+The assessment identified two security conditions that could increase exposure to lateral movement and SMB relay scenarios. These findings represent validated security conditions; a complete SMB relay attack was not demonstrated.
+
+![Attack Path Conditions and Security Exposure Analysis](enterprise-cybersecurity-assets/enterprise-cybersecurity-assets/documentation/attack-path-analysis.webp)
 
 ### Attack Path A — Network Pivoting
 
@@ -239,37 +212,11 @@ The identified findings were mapped to security improvements aligned with the **
 | SMB Security         | Signing not required      | Enforce mandatory SMB signing through appropriate domain security policies         |
 | Network Architecture | Broad trust between sites | Use routed and filtered VPN architecture with least-privilege communication        |
 
-### Recommended Security Architecture
+### Recommended Target Security Architecture
 
-A more secure design would introduce explicit filtering and segmentation between the two sites.
+The following diagram presents the proposed security architecture and recommended controls for improving network segmentation and inter-site protection.
 
-```text
-                         INTERNET / BACKBONE
-                                  │
-                                  ▼
-                       ┌─────────────────────┐
-                       │ Firewall / VPN      │
-                       │ Gateway             │
-                       └──────────┬──────────┘
-                                  │
-                                  ▼
-                       ┌─────────────────────┐
-                       │ Inter-Site ACL &    │
-                       │ Traffic Filtering   │
-                       └──────────┬──────────┘
-                                  │
-                   ┌──────────────┴──────────────┐
-                   ▼                             ▼
-
-          SWANSEA NETWORK                  LONDON NETWORK
-          192.168.1.0/24                   192.168.2.0/24
-
-       ┌─────────────────┐              ┌─────────────────┐
-       │ Active Directory│              │ Internal        │
-       │ / Domain        │              │ Clients &       │
-       │ Controller      │              │ Services        │
-       └─────────────────┘              └─────────────────┘
-```
+![Recommended Target Security Architecture](enterprise-cybersecurity-assets/enterprise-cybersecurity-assets/mitigations/recommended-target-security-architecture.webp)
 
 > **Implementation Status:** The controls described in this section are **security recommendations** derived from the assessment. They should not be interpreted as controls that were fully implemented during the laboratory assessment.
 
@@ -304,29 +251,24 @@ The repository is organised to separate assessment evidence, analysis and securi
 ```text
 Enterprise-Cybersecurity-Assessment/
 │
-├── README.md
+├── assessment/
+│   └── Advanced-Cyber-Security-Assessment.pdf
 │
 ├── architecture/
 │   └── network-diagram.png
 │
-├── discovery-recon/
-│   ├── nmap-subnet-discovery.txt
-│   └── service-enumeration-summary.md
+├── enterprise-cybersecurity-assets/
+│   └── enterprise-cybersecurity-assets/
+│       ├── documentation/
+│       │   ├── assessment-methodology-workflow.webp
+│       │   └── attack-path-analysis.webp
+│       │
+│       ├── mitigations/
+│       │   └── recommended-target-security-architecture.webp
+│       │
+│       └── README-PLACEMENT.md
 │
-├── vulnerability-assessment/
-│   ├── nessus-scan-summary.pdf
-│   └── cvss-risk-analysis.md
-│
-├── exploitation-validation/
-│   ├── exploitation-results.md
-│   ├── smb-signing-assessment.md
-│   └── pivoting-assessment.md
-│
-├── mitigations/
-│   └── hardening-guide-nist-csf.md
-│
-└── documentation/
-    └── Technical-Assessment-Summary.pdf
+└── README.md
 ```
 
 ---
@@ -380,14 +322,23 @@ The techniques and findings presented here should not be applied to systems or n
 
 ---
 
+## Assessment Report
+
+The original academic assessment report documents the methodology, network reconnaissance, vulnerability analysis, controlled exploitation attempts, security findings, mitigation strategies and critical evaluation of the SWANSEA.ACCA enterprise lab environment.
+
+📄 [View the Advanced Cyber Security Assessment Report](assessment/Advanced-Cyber-Security-Assessment.pdf)
+
+---
+
 ## Author
 
 **Pedro Gaetjens Molongua**
 
-BSc Applied Computing Student
+BSc Applied Computing Student  
 Networking & Cybersecurity Enthusiast
 
 **GitHub:** [@PedrxG](https://github.com/PedrxG)
+**LinkedIn:** [Pedro Gaetjens Molongua](www.linkedin.com/in/pedro-g-a81978214)
 
-**Focus Areas:**
+**Focus Areas:**  
 Networking · Cybersecurity · IT Support · Cloud Infrastructure · Network Security
